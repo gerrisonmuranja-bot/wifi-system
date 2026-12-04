@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFiPro - Seller Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #0f172a;
+    color: white;
+    position: fixed;
+    padding: 25px 18px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background: #1e40af;
+    color: white;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #0f172a;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.package {
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.package h3 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.package p {
+    margin: 8px 0;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    color: #64748b;
+}
+
+.status {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media(max-width: 950px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .packages { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main { margin-left: 0; }
+    .stats { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .topbar { align-items: flex-start; gap: 12px; flex-direction: column; }
+    .section { overflow-x: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">📶 WiFiPro</div>
+    <a href="#" class="active">🏠 Dashboard</a>
+    <a href="#sell">💳 Sell WiFi</a>
+    <a href="#packages">📦 Packages</a>
+    <a href="#customers">👥 Customers</a>
+    <a href="#history">📊 Sales History</a>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Seller Dashboard</h1>
+        <div class="profile">👤 WiFi Administrator</div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats">
+        <div class="card">
+            <p>Total Revenue</p>
+            <h2 id="revenue">KSh 0</h2>
+        </div>
+
+        <div class="card">
+            <p>Today's Sales</p>
+            <h2 id="sales">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Active Users</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="card">
+            <p>WiFi Packages</p>
+            <h2>3</h2>
+        </div>
+    </div>
+
+    <!-- Packages -->
+    <div class="section" id="packages">
+        <h2>Available WiFi Packages</h2>
+
+        <div class="packages">
+
+            <div class="package">
+                <h3>Daily Package</h3>
+                <p>Duration: 24 Hours</p>
+                <p>Price: KSh 20</p>
+                <button onclick="selectPackage('Daily Package',20)">
+                    Sell Package
+                </button>
+            </div>
+
+            <div class="package">
+                <h3>Weekly Package</h3>
+                <p>Duration: 7 Days</p>
+                <p>Price: KSh 100</p>
+                <button onclick="selectPackage('Weekly Package',100)">
+                    Sell Package
+                </button>
+            </div>
+
+            <div class="package">
+                <h3>Monthly Package</h3>
+                <p>Duration: 30 Days</p>
+                <p>Price: KSh 500</p>
+                <button onclick="selectPackage('Monthly Package',500)">
+                    Sell Package
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Sell WiFi -->
+    <div class="section" id="sell">
+        <h2>Sell WiFi Access</h2>
+
+        <div class="form-grid">
+            <div>
+                <label>Customer Name</label>
+                <input id="customer" placeholder="Enter customer name">
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input id="phone" placeholder="07XXXXXXXX">
+            </div>
+
+            <div>
+                <label>WiFi Package</label>
+                <select id="package">
+                    <option value="20">Daily - KSh 20</option>
+                    <option value="100">Weekly - KSh 100</option>
+                    <option value="500">Monthly - KSh 500</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Payment Method</label>
+                <select id="payment">
+                    <option>M-Pesa</option>
+                    <option>Cash</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="sellWiFi()">Complete Sale</button>
+    </div>
+
+    <!-- Sales History -->
+    <div class="section" id="history">
+        <h2>Recent Sales</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Package</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="salesTable">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Customers -->
+    <div class="section" id="customers">
+        <h2>Customer Management</h2>
+        <p>Customers who have purchased WiFi packages will appear in the sales history above.</p>
+    </div>
+
+</div>
+
+<script>
+let revenue = 0;
+let totalSales = 0;
+
+function selectPackage(name, price) {
+    document.getElementById("package").value = price;
+    document.getElementById("sell").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function sellWiFi() {
+
+    let customer = document.getElementById("customer").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let price = Number(document.getElementById("package").value);
+    let payment = document.getElementById("payment").value;
+
+    let packages = {
+        20: "Daily Package",
+        100: "Weekly Package",
+        500: "Monthly Package"
+    };
+
+    if (!customer || !phone) {
+        alert("Please enter customer name and phone number.");
+        return;
+    }
+
+    if (!/^(?:\+254|0)\d{9}$/.test(phone)) {
+        alert("Enter a valid Kenyan phone number.");
+        return;
+    }
+
+    revenue += price;
+    totalSales++;
+
+    document.getElementById("revenue").innerText =
+        "KSh " + revenue.toLocaleString();
+
+    document.getElementById("sales").innerText = totalSales;
+
+    let row = document.createElement("tr");
+
+    [
+        customer,
+        packages[price],
+        "KSh " + price,
+        payment,
+        "Recorded"
+    ].forEach((value, index) => {
+        let cell = document.createElement("td");
+        cell.textContent = value;
+        if (index === 4) cell.className = "status";
+        row.appendChild(cell);
+    });
+
+    document.getElementById("salesTable").prepend(row);
+
+    alert("Sale recorded successfully!");
+
+    document.getElementById("customer").value = "";
+    document.getElementById("phone").value = "";
+}
+</script>
+
+</body>
+</html>
+
